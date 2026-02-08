@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>put your name | SD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,Arial;
+  background:radial-gradient(circle at top,#120000,#000);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.main{
+  width:100%;
+  max-width:430px;
+  padding:15px;
+}
+.box{
+  background:#0b0000;
+  border:2px solid red;
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:18px;
+  box-shadow:0 0 30px rgba(255,0,0,.5);
+}
+h2{
+  text-align:center;
+  color:#ff2b2b;
+  letter-spacing:1px;
+  margin-top:0;
+}
+p{
+  text-align:center;
+  font-size:12px;
+  color:#aaa;
+}
+input, textarea{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  background:#120000;
+  border:1px solid #ff2b2b;
+  border-radius:8px;
+  color:#fff;
+  outline:none;
+}
+button{
+  width:100%;
+  margin-top:15px;
+  padding:13px;
+  background:linear-gradient(90deg,#ff0000,#ff4d4d);
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  color:#000;
+  box-shadow:0 0 15px rgba(255,0,0,.8);
+}
+.result{
+  margin-top:12px;
+  text-align:center;
+  font-size:13px;
+}
+.footer{
+  text-align:center;
+  font-size:11px;
+  color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+  <!-- 🔴 BAN CHECKER BOX -->
+  <div class="box">
+    <h2>put your name</h2>
+    <p>Format & status info checker</p>
+
+    <input type="text" id="checkNumber" placeholder="Enter WhatsApp Number +92...">
+    <button onclick="checkBan()">CHECK STATUS</button>
+
+    <div class="result" id="checkResult"></div>
+  </div>
+
+  <!-- ☠️ APPEAL BOX -->
+  <div class="box">
+    <h2>put your name</h2>
+    <p>Send appeal to WhatsApp Support</p>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="text" id="number" placeholder="WhatsApp Number">
+    <input type="email" id="email" placeholder="Your Email">
+    <textarea id="reason" rows="4" placeholder="Appeal Reason"></textarea>
+
+    <button onclick="sendAppeal()">SEND APPEAL</button>
+
+    <div class="footer">
+      ⚠️ Ofdical WhatsApp website linked With Sdofficalteam
+    </div>
+  </div>
+
+</div>
+
+<script>
+function checkBan(){
+  let num = document.getElementById("checkNumber").value;
+  let res = document.getElementById("checkResult");
+
+  if(num.length < 10){
+    res.style.color = "red";
+    res.innerHTML = "❌ Invalid number format";
+  }else{
+    res.style.color = "#25ff6a";
+    res.innerHTML = "✅ Number format OK<br>Status check via WhatsApp app required";
+  }
+}
+
+function sendAppeal(){
+  let name = document.getElementById("name").value;
+  let number = document.getElementById("number").value;
+  let email = document.getElementById("email").value;
+  let reason = document.getElementById("reason").value;
+
+  if(name=="" || number=="" || email=="" || reason==""){
+    alert("⚠️ Fill all fields");
+    return;
+  }
+
+  let subject = "WhatsApp Account Ban Appeal";
+  let body =
+`Hello WhatsApp Support,
+
+My WhatsApp account has been banned by mistake.
+
+Details:
+Name: ${name}
+Number: ${number}
+Email: ${email}
+
+Reason:
+${reason}
+
+Please review and unban my account.
+
+Regards,
+${name}`;
+
+  let link = `mailto:support@whatsapp.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = link;
+}
+</script>
+
+</body>
+</html>
