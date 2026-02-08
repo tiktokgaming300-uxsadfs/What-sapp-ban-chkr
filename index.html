@@ -2,161 +2,240 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>put your name | SD</title>
+<title>ᗰᗩᒪIK ᙭ ᕼᗩᑕKEᖇ | Ban Cheaker</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
 *{box-sizing:border-box}
-body{
+html,body{
   margin:0;
-  font-family:system-ui,Arial;
-  background:radial-gradient(circle at top,#120000,#000);
+  padding:0;
+  width:100%;
+  height:100%;
+  overflow:hidden; /* 🚫 no scroll */
+  font-family:system-ui,Segoe UI,Arial;
+  background:#000;
   color:#fff;
-  min-height:100vh;
+}
+
+/* 🔴 FULL SITE BORDER */
+.site{
+  width:100%;
+  height:100%;
+  border:3px solid red;
+  position:relative;
+}
+
+/* 🔴 HACKER BACKGROUND */
+.bg{
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,0,0,.06) 0 1px,transparent 1px 45px),
+    repeating-linear-gradient(0deg,rgba(255,0,0,.05) 0 1px,transparent 1px 45px);
+  animation:pulse 3s infinite alternate;
+  z-index:0;
+}
+@keyframes pulse{from{opacity:.3}to{opacity:.6}}
+
+.scan{
+  position:absolute;
+  top:-30%;
+  left:0;
+  width:100%;
+  height:30%;
+  background:linear-gradient(to bottom,transparent,rgba(255,0,0,.25),transparent);
+  animation:scan 4s linear infinite;
+}
+@keyframes scan{from{top:-30%}to{top:130%}}
+
+.content{
+  position:relative;
+  z-index:2;
+  height:100%;
   display:flex;
+  flex-direction:column;
   align-items:center;
   justify-content:center;
+  gap:10px;
+  padding:10px;
 }
-.main{
-  width:100%;
-  max-width:430px;
-  padding:15px;
+
+/* HEADER */
+.header{text-align:center}
+.header h1{
+  margin:0;
+  color:#ff3b3b;
+  letter-spacing:2px;
+  font-size:22px;
 }
+.header span{font-size:11px;color:#aaa}
+
+/* COMMON BOX */
 .box{
-  background:#0b0000;
-  border:2px solid red;
+  width:100%;
+  max-width:420px;
+  padding:14px;
+  border:2px solid #00ff6a;
   border-radius:14px;
-  padding:18px;
-  margin-bottom:18px;
-  box-shadow:0 0 30px rgba(255,0,0,.5);
 }
-h2{
-  text-align:center;
-  color:#ff2b2b;
-  letter-spacing:1px;
-  margin-top:0;
+
+/* DIFFERENT DESIGNS */
+.checker{
+  background:rgba(0,25,0,.85);
+  box-shadow:0 0 20px rgba(0,255,100,.4);
 }
-p{
-  text-align:center;
-  font-size:12px;
-  color:#aaa;
+.appeal{
+  background:rgba(25,0,0,.85);
+  box-shadow:0 0 20px rgba(0,255,0,.25);
 }
-input, textarea{
+.note{
+  background:rgba(0,0,0,.85);
+  box-shadow:0 0 20px rgba(255,0,0,.35);
+}
+
+/* INPUTS */
+input,textarea{
   width:100%;
-  padding:12px;
-  margin-top:12px;
-  background:#120000;
-  border:1px solid #ff2b2b;
-  border-radius:8px;
+  padding:10px;
+  margin-top:8px;
+  background:#000;
+  border:1px solid #00ff6a;
+  border-radius:7px;
   color:#fff;
-  outline:none;
-}
-button{
-  width:100%;
-  margin-top:15px;
-  padding:13px;
-  background:linear-gradient(90deg,#ff0000,#ff4d4d);
-  border:none;
-  border-radius:10px;
-  font-weight:bold;
-  font-size:15px;
-  cursor:pointer;
-  color:#000;
-  box-shadow:0 0 15px rgba(255,0,0,.8);
-}
-.result{
-  margin-top:12px;
-  text-align:center;
   font-size:13px;
 }
-.footer{
+
+/* BUTTONS */
+button,a.btn{
+  width:100%;
+  display:block;
+  margin-top:10px;
+  padding:11px;
   text-align:center;
+  font-weight:700;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  text-decoration:none;
+}
+.check-btn{
+  background:linear-gradient(90deg,#00ff6a,#00c853);
+  color:#000;
+}
+.appeal-btn{
+  background:linear-gradient(90deg,#ff0000,#ff6a6a);
+  color:#000;
+}
+.join-btn{
+  background:linear-gradient(90deg,#00ff6a,#00c853);
+  color:#000;
+  box-shadow:0 0 15px rgba(0,255,100,.7);
+}
+
+/* LOADER + RESULT */
+.loader{
+  display:none;
+  text-align:center;
+  margin-top:6px;
+  font-size:12px;
+  color:#00ff6a;
+}
+.result{
+  text-align:center;
+  font-size:12px;
+  margin-top:6px;
+}
+
+/* FOOTER */
+.footer{
   font-size:11px;
-  color:#666;
+  color:#aaa;
+  text-align:center;
 }
 </style>
 </head>
 
 <body>
+<div class="site">
+  <div class="bg"></div>
+  <div class="scan"></div>
 
-<div class="main">
+  <div class="content">
 
-  <!-- 🔴 BAN CHECKER BOX -->
-  <div class="box">
-    <h2>put your name</h2>
-    <p>Format & status info checker</p>
+    <!-- HEADER -->
+    <div class="header">
+      <h1>ᗰᗩᒪIK ᙭ ᕼᗩᑕKEᖇ</h1>
+      <span>WHATSAPP BAN CHEAKER SYSTEM</span>
+    </div>
 
-    <input type="text" id="checkNumber" placeholder="Enter WhatsApp Number +92...">
-    <button onclick="checkBan()">CHECK STATUS</button>
+    <!-- BAN CHECK -->
+    <div class="box checker">
+      <input id="checkNumber" placeholder="WhatsApp Number +92...">
+      <button class="check-btn" onclick="checkBan()">CHECK STATUS</button>
+      <div class="loader" id="loader">Scanning system...</div>
+      <div class="result" id="checkResult"></div>
+    </div>
 
-    <div class="result" id="checkResult"></div>
-  </div>
+    <!-- APPEAL -->
+    <div class="box appeal">
+      <input id="name" placeholder="Full Name">
+      <input id="number" placeholder="WhatsApp Number">
+      <input id="email" placeholder="Email Address">
+      <textarea id="reason" rows="3" placeholder="Appeal Reason"></textarea>
+      <button class="appeal-btn" onclick="sendAppeal()">SEND APPEAL</button>
+    </div>
 
-  <!-- ☠️ APPEAL BOX -->
-  <div class="box">
-    <h2>put your name</h2>
-    <p>Send appeal to WhatsApp Support</p>
+    <!-- NOTE BOX -->
+    <div class="box note">
+      <strong>NOTE:</strong><br><br>
+      ᗰᗩᒪIK ᙭ ᕼᗩᑕKEᖇ ek professional aur trusted name hai jo
+      clean design, powerful system layout aur user-friendly tools
+      ke liye jana jata hai.  
+      Is platform ka maqsad sirf awareness aur guidance dena hai —
+      smart work, clean work aur next-level presentation ke sath.
+    </div>
 
-    <input type="text" id="name" placeholder="Your Name">
-    <input type="text" id="number" placeholder="WhatsApp Number">
-    <input type="email" id="email" placeholder="Your Email">
-    <textarea id="reason" rows="4" placeholder="Appeal Reason"></textarea>
-
-    <button onclick="sendAppeal()">SEND APPEAL</button>
+    <!-- WHATSAPP BUTTON (BOTTOM) -->
+    <a class="btn join-btn"
+       href="https://whatsapp.com/channel/0029Vb5gqdu4tRrzzR4yJa2Q"
+       target="_blank">
+      JOIN OFFICIAL COMMUNITY
+    </a>
 
     <div class="footer">
-      ⚠️ Ofdical WhatsApp website linked With Sdofficalteam
+      Developed By ᗰᗩᒪIK ᙭ ᕼᗩᑕKEᖇ
     </div>
-  </div>
 
+  </div>
 </div>
 
 <script>
 function checkBan(){
-  let num = document.getElementById("checkNumber").value;
-  let res = document.getElementById("checkResult");
-
-  if(num.length < 10){
-    res.style.color = "red";
-    res.innerHTML = "❌ Invalid number format";
-  }else{
-    res.style.color = "#25ff6a";
-    res.innerHTML = "✅ Number format OK<br>Status check via WhatsApp app required";
+  let num=checkNumber.value;
+  let res=checkResult;
+  let loader=document.getElementById("loader");
+  res.innerHTML="";
+  if(num.length<10){
+    res.style.color="red";
+    res.innerHTML="Invalid Number";
+    return;
   }
+  loader.style.display="block";
+  setTimeout(()=>{
+    loader.style.display="none";
+    res.style.color="#00ff6a";
+    res.innerHTML="Scan Complete – Use Official WhatsApp";
+  },2500);
 }
 
 function sendAppeal(){
-  let name = document.getElementById("name").value;
-  let number = document.getElementById("number").value;
-  let email = document.getElementById("email").value;
-  let reason = document.getElementById("reason").value;
-
-  if(name=="" || number=="" || email=="" || reason==""){
-    alert("⚠️ Fill all fields");
+  if(!name.value||!number.value||!email.value||!reason.value){
+    alert("Fill all fields");
     return;
   }
-
-  let subject = "WhatsApp Account Ban Appeal";
-  let body =
-`Hello WhatsApp Support,
-
-My WhatsApp account has been banned by mistake.
-
-Details:
-Name: ${name}
-Number: ${number}
-Email: ${email}
-
-Reason:
-${reason}
-
-Please review and unban my account.
-
-Regards,
-${name}`;
-
-  let link = `mailto:support@whatsapp.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  window.location.href = link;
+  let body=`Name: ${name.value}\nNumber: ${number.value}\nEmail: ${email.value}\n\nReason:\n${reason.value}`;
+  location.href=`mailto:support@whatsapp.com?subject=WhatsApp Ban Appeal&body=${encodeURIComponent(body)}`;
 }
 </script>
 
